@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Counter Demo</title>
+</head>
+<body>
+    <h1>Visitor Counter</h1>
+    <div id="count">Loading...</div>
+    <button onclick="fetchCount()">Refresh</button>
+    
+    <script>
+        async function fetchCount() {
+            const response = await fetch("http://localhost:5000/api/count");
+            const data = await response.json();
+            document.getElementById("count").innerHTML = "Count: " + data.count;
+        }
+        fetchCount();
+    </script>
+</body>
+</html>
+
